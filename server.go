@@ -174,24 +174,24 @@ func (b *backend) propFindFile(propfind *internal.PropFind, fi *FileInfo) (*inte
 		props[internal.GetContentLengthName] = internal.PropFindValue(&internal.GetContentLength{
 			Length: fi.Size,
 		})
+	}
 
-		if !fi.ModTime.IsZero() {
-			props[internal.GetLastModifiedName] = internal.PropFindValue(&internal.GetLastModified{
-				LastModified: internal.Time(fi.ModTime),
-			})
-		}
+	if !fi.ModTime.IsZero() {
+		props[internal.GetLastModifiedName] = internal.PropFindValue(&internal.GetLastModified{
+			LastModified: internal.Time(fi.ModTime),
+		})
+	}
 
-		if fi.MIMEType != "" {
-			props[internal.GetContentTypeName] = internal.PropFindValue(&internal.GetContentType{
-				Type: fi.MIMEType,
-			})
-		}
+	if fi.MIMEType != "" {
+		props[internal.GetContentTypeName] = internal.PropFindValue(&internal.GetContentType{
+			Type: fi.MIMEType,
+		})
+	}
 
-		if fi.ETag != "" {
-			props[internal.GetETagName] = internal.PropFindValue(&internal.GetETag{
-				ETag: internal.ETag(fi.ETag),
-			})
-		}
+	if fi.ETag != "" {
+		props[internal.GetETagName] = internal.PropFindValue(&internal.GetETag{
+			ETag: internal.ETag(fi.ETag),
+		})
 	}
 
 	return internal.NewPropFindResponse(fi.Path, propfind, props)
