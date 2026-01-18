@@ -161,8 +161,13 @@ func (b *backend) propFindFile(propfind *internal.PropFind, fi *FileInfo) (*inte
 		return internal.NewResourceType(types...), nil
 	}
 
+	collectionValue := "0"
+	if fi.IsDir {
+		collectionValue = "1"
+	}
+
 	props[internal.IsCollectionName] = internal.PropFindValue(&internal.IsCollection{
-		Collection: fi.IsDir,
+		Collection: collectionValue,
 	})
 
 	if !fi.IsDir {

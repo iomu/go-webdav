@@ -357,7 +357,7 @@ type GetContentType struct {
 
 type IsCollection struct {
 	XMLName    xml.Name `xml:"DAV: iscollection"`
-	Collection bool     `xml:",chardata"`
+	Collection string   `xml:",chardata"`
 }
 
 type Time time.Time
