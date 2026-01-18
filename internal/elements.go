@@ -20,6 +20,7 @@ var (
 	GetContentTypeName   = xml.Name{Namespace, "getcontenttype"}
 	GetLastModifiedName  = xml.Name{Namespace, "getlastmodified"}
 	GetETagName          = xml.Name{Namespace, "getetag"}
+	IsCollectionName     = xml.Name{Namespace, "iscollection"}
 
 	CollectionName = xml.Name{Namespace, "collection"}
 	PrincipalName  = xml.Name{Namespace, "principal"}
@@ -352,6 +353,11 @@ type GetContentLength struct {
 type GetContentType struct {
 	XMLName xml.Name `xml:"DAV: getcontenttype"`
 	Type    string   `xml:",chardata"`
+}
+
+type IsCollection struct {
+	XMLName    xml.Name `xml:"DAV: iscollection"`
+	Collection bool     `xml:",chardata"`
 }
 
 type Time time.Time

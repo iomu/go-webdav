@@ -82,6 +82,7 @@ var fileInfoPropFind = internal.NewPropNamePropFind(
 	internal.GetLastModifiedName,
 	internal.GetContentTypeName,
 	internal.GetETagName,
+	internal.IsCollectionName,
 )
 
 func fileInfoFromResponse(resp *internal.Response) (*FileInfo, error) {
